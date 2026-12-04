@@ -1,620 +1,1010 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+definePageMeta({
+  colorMode: 'light'
+})
+
+useHead({
+  htmlAttrs: {
+    lang: 'en',
+    class: 'scroll-smooth'
+  }
+})
 
 const business = {
   title: "Bitana's Salon",
   category: "Beauty salon",
-  address: "Shop No 2, Bitana's Salon, Embassy Gardens Plaza, 2 Service Rd N, Sector C1 Bahria Enclave, Islamabad, 44000, Pakistan",
+  categories: ["Beauty salon"],
   phone: "+92 333 9950513",
+  address: "Shop No 2, Bitana's Salon, Embassy Gardens Plaza, 2 Service Rd N, Sector C1 Bahria Enclave, Islamabad, 44000, Pakistan",
+  complete_address: {
+    street: "Shop No 2, Embassy Gardens Plaza, 2 Service Rd N",
+    borough: "Sector C1 Bahria Enclave",
+    city: "Islamabad",
+    postal_code: "44000",
+    state: "",
+    country: "PK"
+  },
+  latitude: 33.6819668,
+  longtitude: 73.21906729999999,
+  place_id: "ChIJBe-h6OXp3zgRmo4eEuMZE64",
+  link: "https://www.google.com/maps/place/Bitana%27s+Salon/data=!4m7!3m6!1s0x38dfe9e5e8a1ef05:0xae1319e3121e8e9a!8m2!3d33.6819668!4d73.2190673!16s%2Fg%2F11tjhpf4hx!19sChIJBe-h6OXp3zgRmo4eEuMZE64?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMS4wIJJjKgBIAVAD&rclk=1",
   review_count: 457,
   review_rating: 4.8,
-  reviews_per_rating: { "1": 13, "2": 0, "3": 6, "4": 32, "5": 406 },
-  thumbnail: "https://lh3.googleusercontent.com/grass-cs/AABkmLcmiYu44UKcl7qZdbLthkUyWxcGbZmQpszr1kYOAeymRg70Uc3kWo2koSvbq6oRyKxe6cYUIiyOVtSZKXpmi8qcSuqDsc6C8j02drnOg2JPeFv-24HApWZx9iUempKgtqK2AkfonHzJPzhl=w408-h544-k-no",
-  open_hours: {
-    "Monday": ["Closed"],
-    "Tuesday": ["10:30 AM–7:30 PM"],
-    "Wednesday": ["10:30 AM–7:30 PM"],
-    "Thursday": ["10:30 AM–7:30 PM"],
-    "Friday": ["10:30 AM–7:30 PM"],
-    "Saturday": ["10:30 AM–7:30 PM"],
-    "Sunday": ["10:30 AM–7:30 PM"]
+  reviews_per_rating: {
+    "1": 13,
+    "2": 0,
+    "3": 6,
+    "4": 32,
+    "5": 406
   },
-  map_link: "https://www.google.com/maps/place/Bitana%27s+Salon/data=!4m7!3m6!1s0x38dfe9e5e8a1ef05:0xae1319e3121e8e9a!8m2!3d33.6819668!4d73.2190673!16s%2Fg%2F11tjhpf4hx!19sChIJBe-h6OXp3zgRmo4eEuMZE64?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMS4wIJJjKgBIAVAD&rclk=1",
+  thumbnail: "https://lh3.googleusercontent.com/grass-cs/AABkmLcmiYu44UKcl7qZdbLthkUyWxcGbZmQpszr1kYOAeymRg70Uc3kWo2koSvbq6oRyKxe6cYUIiyOVtSZKXpmi8qcSuqDsc6C8j02drnOg2JPeFv-24HApWZx9iUempKgtqK2AkfonHzJPzhl=w408-h544-k-no",
+  timezone: "Asia/Karachi",
+  open_hours: {
+    "Friday": ["10:30 AM–7:30 PM"],
+    "Monday": ["Closed"],
+    "Saturday": ["10:30 AM–7:30 PM"],
+    "Sunday": ["10:30 AM–7:30 PM"],
+    "Thursday": ["10:30 AM–7:30 PM"],
+    "Tuesday": ["10:30 AM–7:30 PM"],
+    "Wednesday": ["10:30 AM–7:30 PM"]
+  },
   user_reviews: [
     {
       Name: "MARIYA AHSAN",
       ProfilePicture: "https://lh3.googleusercontent.com/a-/ALV-UjXjCcpSckmBKVI10VYjDnX6RR8dd3HOgEephPd3Ca0wiWg1gIy4=s120-c-rp-mo-br100",
       Rating: 5,
-      Description: "One of the best salons I’ve visited in Islamabad! I went with my friends for a full-body massage, manicure, and pedicure, and we had an absolutely wonderful experience.",
-      When: "2 weeks ago"
+      Description: "One of the best salons I’ve visited in Islamabad! I went with my friends for a full-body massage, manicure, and pedicure, and we had an absolutely wonderful experience.\n\nWe were taken care of by Urba, Rafiah, and Arooj, who made our visit truly exceptional. The staff was extremely professional, respectful, and welcoming. What I appreciated the most was how they respected our personal space and privacy, unlike some other places where staff tend to get too involved in personal conversations when you’re talking to family or friends.\n\nHonestly, one of the best salon experiences I’ve ever had! I highly recommend this place and will definitely be visiting again on my next trip to Pakistan!",
+      published_at: "2026-11-13T20:49:04.166215Z"
     },
     {
       Name: "Maryam Liaqat",
       ProfilePicture: "https://lh3.googleusercontent.com/a-/ALV-UjWmbUHCocWZnvJgGv680xGEbUF3_8k0KqZvHBvpI2qlWPe243K8=s120-c-rp-mo-br100",
       Rating: 5,
-      Description: "I had a very pleasant experience. The service was professional, well organized, and carried out with great attention to detail. Uzma and Khadija were both courteous, welcoming, and professional throughout.",
-      When: "a month ago"
+      Description: "I had a very pleasant experience. The service was professional, well organized, and carried out with great attention to detail. Uzma and Khadija were both courteous, welcoming, and professional throughout. The overall hygiene and quality of service were impressive. The soothing background music added a relaxing touch to the ambience, making the entire experience even more enjoyable. Truly satisfied with the experience and would definitely recommend it ❤️ Thankx Bitana",
+      published_at: "2026-10-30T13:23:19.057823Z"
     },
     {
       Name: "asma majid",
       ProfilePicture: "https://lh3.googleusercontent.com/a/ACg8ocLgb2eX4SrEF2-5IegFkIlBioFwD8MPPR8twEsMZvUHRcd_LgE=s120-c-rp-mo-br100",
       Rating: 5,
-      Description: "Bitana’s Salon is amazing! The staff is extremely professional, welcoming, and attentive, and the service is done with great care. A special shoutout to Laila, who is absolutely wonderful at what she does.",
-      When: "2 weeks ago"
+      Description: "Bitana’s Salon is amazing! The staff is extremely professional, welcoming, and attentive, and the service is done with great care. A special shoutout to Laila, who is absolutely wonderful at what she does and pays great attention to detail. The overall atmosphere is clean, comfortable, and relaxing. You can genuinely see the effort they put into making their clients feel comfortable and satisfied. Highly recommended!",
+      published_at: "2026-11-14T15:23:27.345447Z"
+    },
+    {
+      Name: "kamla babar",
+      ProfilePicture: "https://lh3.googleusercontent.com/a/ACg8ocIcNsR5GhwJCR9AtTc-sBsECLVFzWPXYXkO3y3OYzE9VdOsFILg=s120-c-rp-mo-br100",
+      Rating: 1,
+      Description: "Extremely disappointing experience. Despite being a returning customer who had previously recommended this salon to others, my recent visit was completely unsatisfactory.\nThe receptionist’s attitude was rude, the staff appeared irritated and rushed throughout my manicure and pedicure, and my professional whitening facial was completed in barely 20 minutes.\nThe worst experience was eyebrow shaping. Despite clearly explaining my requirements and repeatedly requesting extra care, the staff ignored my instructions and left both eyebrows uneven and completely different from what I had asked for. It took me almost five months to grow my eyebrows back, and the experience genuinely affected my confidence.\nI understand that staff may be tired or busy, but managing staff schedules and maintaining service standards is the management’s responsibility, not the customer’s.\nFor a premium salon in Bahria Enclave, Islamabad, I expected professionalism, courtesy and quality service, especially considering the prices charged. Unfortunately, I left extremely disappointed and regret having chosen this salon.\nI hope management takes customer complaints seriously and improves its staff training, supervision and service quality. Definitely not the experience I expected from Bitana’s Salon.",
+      published_at: "2026-11-08T05:33:54.182385Z"
     },
     {
       Name: "Saiqa Ali",
       ProfilePicture: "https://lh3.googleusercontent.com/a/ACg8ocLHU3u729H04XLnfCBAlGphQDnJicwTnaF8KE3ooGiMjJ-aMA=s120-c-rp-mo-br100",
       Rating: 5,
-      Description: "Had a wonderful, luxurious experience at the salon. The manicure and pedicure were carried out with great care and attention to detail by Maria and Khadija. Highly recommended!",
-      When: "a month ago"
+      Description: "had a wonderful, luxurious experience at the salon. The manicure and pedicure were carried out with great care and attention to detail by Maria and Khadija. The atmosphere was relaxing, the service was professional, and the whole experience felt like a real treat. My hands and feet felt beautifully pampered, and I was delighted with the results. Highly recommended for anyone looking for a little luxury and self-care!",
+      published_at: "2026-10-20T06:39:02.48807Z"
     }
-  ],
-  services: [
-    { name: "Full-Body Massage", desc: "Soothing and relaxing full-body treatments to melt away stress and tension.", icon: "i-lucide-sparkles" },
-    { name: "Manicure & Pedicure", desc: "Expert hand and foot care with meticulous attention to detail, hygiene, and pampering.", icon: "i-lucide-heart" },
-    { name: "Professional Facials", desc: "Revitalizing and whitening facials tailored to nourish and restore your skin's natural glow.", icon: "i-lucide-flower-2" },
-    { name: "Eyebrow Shaping & Grooming", desc: "Precise shaping and styling delivered by experienced professionals to frame your face.", icon: "i-lucide-smile" }
   ]
 }
 
 useSeoMeta({
-  title: `${business.title} | Premier ${business.category} in Islamabad`,
-  description: `Experience luxury, relaxation, and professional care at Bitana's Salon located in Bahria Enclave, Islamabad. Rated 4.8 stars by 450+ clients.`,
-  ogTitle: `${business.title} | ${business.category}`,
-  ogDescription: `Professional beauty services, manicures, pedicures, facials, and massages in Bahria Enclave, Islamabad.`,
+  title: `${business.title} | ${business.category} in ${business.complete_address.borough}, ${business.complete_address.city}`,
+  description: `${business.title} is a ${business.category.toLowerCase()} located in ${business.complete_address.borough}, ${business.complete_address.city}. Rated ${business.review_rating} stars across ${business.review_count} Google reviews.`,
+  ogTitle: `${business.title} | ${business.category} in ${business.complete_address.city}`,
+  ogDescription: `Visit ${business.title} in ${business.complete_address.borough}, ${business.complete_address.city}. Rated ${business.review_rating} ★ with ${business.review_count} customer reviews.`,
+  ogType: 'website',
+  twitterCard: 'summary_large_image',
+  twitterTitle: `${business.title} | ${business.category} in ${business.complete_address.city}`,
+  twitterDescription: `${business.category} in ${business.complete_address.borough}, ${business.complete_address.city}. Rated ${business.review_rating} ★ across ${business.review_count} reviews.`
 })
 
-defineOgImage('BusinessInfo.takumi', {}, {
-  width: 1200,
-  height: 630
+defineOgImage(
+  'BusinessInfo.takumi',
+  {},
+  {
+    key: 'og',
+    width: 1200,
+    height: 630
+  }
+)
+
+defineOgImage(
+  'BusinessInfoSquare.takumi',
+  {},
+  {
+    key: 'whatsapp',
+    width: 800,
+    height: 800
+  }
+)
+
+useSchemaOrg([
+  defineBeautySalon({
+    name: business.title,
+    telephone: business.phone,
+    address: {
+      streetAddress: business.complete_address.street,
+      addressLocality: business.complete_address.city,
+      addressRegion: business.complete_address.borough,
+      postalCode: business.complete_address.postal_code,
+      addressCountry: business.complete_address.country
+    },
+    geo: {
+      latitude: business.latitude,
+      longitude: business.longtitude
+    },
+    url: business.link,
+    aggregateRating: {
+      ratingValue: business.review_rating,
+      reviewCount: business.review_count
+    }
+  })
+])
+
+const brandStyles = {
+  '--brand': '#be123c',
+  '--brand-dark': '#9f1239',
+  '--brand-soft': '#fff1f2',
+  '--brand-ink': '#881337'
+}
+
+const isMobileMenuOpen = ref(false)
+const currentWeekday = ref<string | null>(null)
+const imageErrors = ref<Record<string, boolean>>({})
+const expandedReviews = ref<Record<number, boolean>>({})
+
+onMounted(() => {
+  try {
+    currentWeekday.value = new Intl.DateTimeFormat('en-US', {
+      weekday: 'long',
+      timeZone: business.timezone
+    }).format(new Date())
+  } catch {
+    currentWeekday.value = null
+  }
 })
 
-defineOgImage('BusinessInfoSquare.takumi', {}, {
-  key: 'whatsapp',
-  width: 800,
-  height: 800
+const handleKeydown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && isMobileMenuOpen.value) {
+    isMobileMenuOpen.value = false
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown)
 })
 
-const mobileMenuOpen = ref(false)
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown)
+})
+
+const formattedPhoneLink = computed(() => {
+  const digitsOnly = business.phone.replace(/[^\d+]/g, '')
+  return `tel:${digitsOnly}`
+})
+
+const fullAddressString = computed(() => {
+  const parts = [
+    business.complete_address.street,
+    business.complete_address.borough,
+    business.complete_address.city,
+    business.complete_address.postal_code,
+    'Pakistan'
+  ].filter(Boolean)
+  return parts.join(', ')
+})
+
+const googleMapsDirectionsUrl = computed(() => {
+  return `https://www.google.com/maps/dir/?api=1&destination=${business.latitude},${business.longtitude}&destination_place_id=${business.place_id}`
+})
+
+const googleMapsEmbedUrl = computed(() => {
+  return `https://www.google.com/maps?q=${business.latitude},${business.longtitude}&output=embed`
+})
+
+const daysOrder = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+
+const orderedHours = computed(() => {
+  return daysOrder.map((day) => {
+    const rawHours = business.open_hours[day as keyof typeof business.open_hours]
+    const hoursText = Array.isArray(rawHours) ? rawHours.join(', ') : 'Closed'
+    return {
+      day,
+      hours: hoursText.replace(/\s+/g, ' ').trim(),
+      isToday: currentWeekday.value === day
+    }
+  })
+})
+
+const todayHoursSummary = computed(() => {
+  if (!currentWeekday.value) return null
+  const found = orderedHours.value.find((h) => h.day === currentWeekday.value)
+  return found ? found.hours : null
+})
+
+const offeringsList = [
+  {
+    title: 'Manicure & Pedicure',
+    description: 'Detailed nail grooming, care, and pampering treatments mentioned by salon guests.',
+    icon: 'i-lucide-sparkles'
+  },
+  {
+    title: 'Full-Body Massage',
+    description: 'Relaxing massage services designed for comfort, privacy, and personal space.',
+    icon: 'i-lucide-heart'
+  },
+  {
+    title: 'Facials & Skin Care',
+    description: 'Specialized facial treatments focused on refreshing skin hygiene and personal care.',
+    icon: 'i-lucide-smile'
+  },
+  {
+    title: 'Eyebrow Shaping & Beauty Care',
+    description: 'Personalized aesthetic services and precision eyebrow shaping upon request.',
+    icon: 'i-lucide-scissors'
+  }
+]
+
+const whyChooseUsPoints = [
+  {
+    title: 'Client-Centered Privacy & Respect',
+    description: 'Reviewers highlight staff who maintain a professional, respectful environment while honoring personal space.',
+    quote: 'What I appreciated the most was how they respected our personal space and privacy.'
+  },
+  {
+    title: 'Relaxing & Hygienic Ambience',
+    description: 'Guests frequently praise the clean environment, comforting atmosphere, and soothing background music.',
+    quote: 'The soothing background music added a relaxing touch to the ambience.'
+  },
+  {
+    title: 'High Community Satisfaction',
+    description: 'Over 400 five-star reviews on Google reflect consistent client appreciation for attentive personal care.',
+    quote: 'The service was professional, well organized, and carried out with great attention to detail.'
+  }
+]
+
+const ratingDistribution = computed(() => {
+  const total = business.review_count || 1
+  return [5, 4, 3, 2, 1].map((star) => {
+    const count = Number(business.reviews_per_rating[star.toString() as keyof typeof business.reviews_per_rating] || 0)
+    const percentage = Math.round((count / total) * 100)
+    return { star, count, percentage }
+  })
+})
+
+const formatDate = (isoString: string) => {
+  if (!isoString) return ''
+  try {
+    const date = new Date(isoString)
+    return new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(date)
+  } catch {
+    return ''
+  }
+}
+
+const toggleReviewExpand = (index: number) => {
+  expandedReviews.value[index] = !expandedReviews.value[index]
+}
+
+const getInitials = (name: string) => {
+  if (!name) return '?'
+  return name
+    .split(' ')
+    .filter(Boolean)
+    .map((part) => part[0])
+    .join('')
+    .substring(0, 2)
+    .toUpperCase()
+}
+
+const handleImgError = (key: string) => {
+  imageErrors.value[key] = true
+}
 </script>
 
 <template>
-  <div class="min-h-screen bg-white text-gray-900 selection:bg-rose-100 selection:text-rose-900 font-sans">
-    
-    <!-- Navigation / Header -->
-    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <a href="#" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center text-rose-600 font-semibold text-lg border border-rose-100 group-hover:bg-rose-100 transition">
+  <div :style="brandStyles" class="min-h-dvh bg-gray-50 text-gray-900 font-sans antialiased selection:bg-(--brand-soft) selection:text-(--brand-ink)">
+    <!-- Skip to main content link -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-(--brand-ink) focus:ring-2 focus:ring-(--brand) focus:rounded-sm shadow-sm"
+    >
+      Skip to main content
+    </a>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-gray-100 shadow-xs">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <a href="#hero" class="group flex items-center gap-3 outline-hidden focus-visible:ring-2 focus-visible:ring-(--brand) rounded-sm">
+          <div class="size-10 rounded-full bg-(--brand-soft) flex items-center justify-center text-(--brand-ink) font-serif font-bold text-xl group-hover:bg-(--brand) group-hover:text-white transition-colors duration-200">
             B
           </div>
-          <div>
-            <span class="text-xl font-bold tracking-tight text-gray-900 block leading-none">Bitana's Salon</span>
-            <span class="text-xs text-rose-600 font-medium tracking-widest uppercase mt-1 block">Bahria Enclave, Islamabad</span>
+          <div class="flex flex-col">
+            <span class="font-serif font-bold text-lg leading-tight text-gray-900 group-hover:text-(--brand-ink) transition-colors duration-200">
+              {{ business.title }}
+            </span>
+            <span class="text-xs text-gray-500 font-medium">{{ business.complete_address.borough }}</span>
           </div>
         </a>
 
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
-          <a href="#about" class="hover:text-rose-600 transition">About</a>
-          <a href="#services" class="hover:text-rose-600 transition">Services</a>
-          <a href="#reviews" class="hover:text-rose-600 transition">Reviews</a>
-          <a href="#hours" class="hover:text-rose-600 transition">Hours</a>
-          <a href="#contact" class="hover:text-rose-600 transition">Contact</a>
+        <!-- Desktop Navigation -->
+        <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-8">
+          <a href="#about" class="text-sm font-medium text-gray-600 hover:text-(--brand-ink) transition-colors outline-hidden focus-visible:ring-2 focus-visible:ring-(--brand) rounded-xs py-1">About</a>
+          <a href="#offerings" class="text-sm font-medium text-gray-600 hover:text-(--brand-ink) transition-colors outline-hidden focus-visible:ring-2 focus-visible:ring-(--brand) rounded-xs py-1">Services</a>
+          <a href="#why-us" class="text-sm font-medium text-gray-600 hover:text-(--brand-ink) transition-colors outline-hidden focus-visible:ring-2 focus-visible:ring-(--brand) rounded-xs py-1">Why Us</a>
+          <a href="#reviews" class="text-sm font-medium text-gray-600 hover:text-(--brand-ink) transition-colors outline-hidden focus-visible:ring-2 focus-visible:ring-(--brand) rounded-xs py-1">Reviews</a>
+          <a href="#hours" class="text-sm font-medium text-gray-600 hover:text-(--brand-ink) transition-colors outline-hidden focus-visible:ring-2 focus-visible:ring-(--brand) rounded-xs py-1">Hours</a>
+          <a href="#location" class="text-sm font-medium text-gray-600 hover:text-(--brand-ink) transition-colors outline-hidden focus-visible:ring-2 focus-visible:ring-(--brand) rounded-xs py-1">Location</a>
         </nav>
 
-        <div class="hidden md:flex items-center gap-4">
-          <UButton 
-            :to="`tel:${business.phone}`" 
-            color="rose" 
-            variant="solid" 
-            icon="i-lucide-phone"
-            size="lg"
-            class="rounded-full px-5 font-medium shadow-sm hover:shadow transition"
+        <div class="hidden md:flex items-center gap-3">
+          <a
+            :href="formattedPhoneLink"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-(--brand) hover:bg-(--brand-dark) transition-colors shadow-xs outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--brand)"
           >
-            Call Now
-          </UButton>
+            <UIcon name="i-lucide-phone" class="size-4 shrink-0" aria-hidden="true" />
+            <span>Call {{ business.phone }}</span>
+          </a>
         </div>
 
-        <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden p-2 text-gray-600 hover:text-gray-900 focus:outline-none">
-          <UIcon :name="mobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="w-6 h-6" />
+        <!-- Mobile Menu Toggle Button -->
+        <button
+          type="button"
+          class="md:hidden p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 outline-hidden focus-visible:ring-2 focus-visible:ring-(--brand)"
+          :aria-expanded="isMobileMenuOpen"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+          @click="isMobileMenuOpen = !isMobileMenuOpen"
+        >
+          <UIcon :name="isMobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="size-6" />
         </button>
       </div>
 
-      <!-- Mobile Menu -->
-      <div v-if="mobileMenuOpen" class="md:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-6 space-y-3">
-        <a href="#about" @click="mobileMenuOpen = false" class="block py-2 text-gray-700 font-medium hover:text-rose-600">About</a>
-        <a href="#services" @click="mobileMenuOpen = false" class="block py-2 text-gray-700 font-medium hover:text-rose-600">Services</a>
-        <a href="#reviews" @click="mobileMenuOpen = false" class="block py-2 text-gray-700 font-medium hover:text-rose-600">Reviews</a>
-        <a href="#hours" @click="mobileMenuOpen = false" class="block py-2 text-gray-700 font-medium hover:text-rose-600">Hours</a>
-        <a href="#contact" @click="mobileMenuOpen = false" class="block py-2 text-gray-700 font-medium hover:text-rose-600">Contact</a>
-        <div class="pt-2">
-          <UButton :to="`tel:${business.phone}`" color="rose" block icon="i-lucide-phone" size="lg">
-            Call Now
-          </UButton>
+      <!-- Mobile Dropdown Menu -->
+      <div
+        id="mobile-menu"
+        v-show="isMobileMenuOpen"
+        class="md:hidden border-b border-gray-200 bg-white px-4 pt-2 pb-6 space-y-3 shadow-lg"
+      >
+        <nav aria-label="Mobile Navigation" class="flex flex-col space-y-2">
+          <a
+            href="#about"
+            class="px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-(--brand-soft) hover:text-(--brand-ink)"
+            @click="isMobileMenuOpen = false"
+          >About</a>
+          <a
+            href="#offerings"
+            class="px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-(--brand-soft) hover:text-(--brand-ink)"
+            @click="isMobileMenuOpen = false"
+          >Services</a>
+          <a
+            href="#why-us"
+            class="px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-(--brand-soft) hover:text-(--brand-ink)"
+            @click="isMobileMenuOpen = false"
+          >Why Us</a>
+          <a
+            href="#reviews"
+            class="px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-(--brand-soft) hover:text-(--brand-ink)"
+            @click="isMobileMenuOpen = false"
+          >Reviews</a>
+          <a
+            href="#hours"
+            class="px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-(--brand-soft) hover:text-(--brand-ink)"
+            @click="isMobileMenuOpen = false"
+          >Hours</a>
+          <a
+            href="#location"
+            class="px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-(--brand-soft) hover:text-(--brand-ink)"
+            @click="isMobileMenuOpen = false"
+          >Location</a>
+        </nav>
+        <div class="pt-2 border-t border-gray-100 flex flex-col gap-2">
+          <a
+            :href="formattedPhoneLink"
+            class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-white bg-(--brand) hover:bg-(--brand-dark) text-center shadow-xs"
+            @click="isMobileMenuOpen = false"
+          >
+            <UIcon name="i-lucide-phone" class="size-4" aria-hidden="true" />
+            <span>Call {{ business.phone }}</span>
+          </a>
+          <a
+            :href="googleMapsDirectionsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 text-center"
+            @click="isMobileMenuOpen = false"
+          >
+            <UIcon name="i-lucide-map-pin" class="size-4" aria-hidden="true" />
+            <span>Get Directions</span>
+          </a>
         </div>
       </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden pt-16 pb-24 lg:pt-24 lg:pb-32 bg-gradient-to-b from-rose-50/50 via-white to-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100/80 text-rose-800 text-xs font-semibold tracking-wide uppercase border border-rose-200">
-              <UIcon name="i-lucide-award" class="w-4 h-4 text-rose-600" />
-              Top Rated Beauty Salon in Islamabad
-            </div>
-            
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 leading-[1.1]">
-              Elevate Your Natural Beauty & <span class="text-rose-600">Relax Your Soul</span>
-            </h1>
-
-            <p class="text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Welcome to Bitana's Salon in Bahria Enclave, Islamabad. Experience professional manicures, pedicures, revitalizing facials, and luxurious full-body massages in a clean, welcoming, and peaceful environment.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-              <UButton 
-                :to="`tel:${business.phone}`" 
-                color="rose" 
-                size="xl" 
-                icon="i-lucide-calendar"
-                class="w-full sm:w-auto px-8 py-4 font-medium rounded-full shadow-md hover:shadow-lg transition"
-              >
-                Book Your Appointment
-              </UButton>
-              <UButton 
-                :to="business.map_link" 
-                target="_blank" 
-                color="neutral" 
-                variant="outline" 
-                size="xl" 
-                icon="i-lucide-map-pin"
-                class="w-full sm:w-auto px-8 py-4 font-medium rounded-full border-gray-300 hover:bg-gray-50 transition"
-              >
-                Get Directions
-              </UButton>
-            </div>
-
-            <!-- Highlights / Trust bar -->
-            <div class="pt-6 border-t border-gray-100 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-gray-600">
-              <div class="flex items-center gap-2">
-                <div class="flex text-amber-400">
-                  <UIcon v-for="i in 5" :key="i" name="i-lucide-star" class="w-4 h-4 fill-current" />
-                </div>
-                <span class="font-bold text-gray-900">{{ business.review_rating }}</span>
-                <span class="text-gray-500">({{ business.review_count }}+ Google Reviews)</span>
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section id="hero" class="relative bg-white pt-12 pb-16 md:pt-20 md:pb-24 border-b border-gray-100 overflow-hidden scroll-mt-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Hero Content -->
+            <div class="lg:col-span-7 space-y-6 text-left">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-(--brand-soft) text-(--brand-ink) text-xs sm:text-sm font-semibold border border-rose-100">
+                <UIcon name="i-lucide-star" class="size-4 text-amber-500 fill-amber-500" aria-hidden="true" />
+                <span>{{ business.review_rating }} Rating ({{ business.review_count }} Google Reviews)</span>
               </div>
-              <div class="hidden sm:block text-gray-300">|</div>
-              <div class="flex items-center gap-1.5 text-gray-700">
-                <UIcon name="i-lucide-shield-check" class="w-4 h-4 text-rose-600" />
-                <span>Professional & Hygienic Experience</span>
-              </div>
-            </div>
-          </div>
 
-          <div class="lg:col-span-5 relative">
-            <div class="relative mx-auto max-w-md lg:max-w-none">
-              <div class="absolute -inset-4 bg-gradient-to-tr from-rose-100 to-amber-50 rounded-3xl -z-10 transform rotate-1"></div>
-              <img 
-                :src="business.thumbnail" 
-                alt="Bitana's Salon Interior & Services" 
-                class="rounded-2xl shadow-xl w-full object-cover aspect-[4/5] border border-gray-100"
-              />
-              <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-lg border border-gray-100 hidden sm:flex items-center gap-3">
-                <div class="w-12 h-12 rounded-full bg-rose-50 flex items-center justify-center text-rose-600 font-bold text-lg">
-                  4.8
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-gray-900 tracking-tight leading-tight text-balance">
+                {{ business.title }}
+              </h1>
+
+              <p class="text-lg sm:text-xl text-gray-600 font-normal leading-relaxed text-pretty">
+                A premier beauty salon in {{ business.complete_address.borough }}, {{ business.complete_address.city }}. Dedicated to professional nail care, relaxing massages, facials, and personalized beauty services in a welcoming, comfortable environment.
+              </p>
+
+              <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <a
+                  :href="formattedPhoneLink"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-(--brand) hover:bg-(--brand-dark) transition-colors shadow-sm text-base outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-(--brand)"
+                >
+                  <UIcon name="i-lucide-phone" class="size-5 shrink-0" aria-hidden="true" />
+                  <span>Call {{ business.phone }}</span>
+                </a>
+
+                <a
+                  :href="googleMapsDirectionsUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-gray-800 bg-gray-100 hover:bg-gray-200 transition-colors text-base outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-400"
+                >
+                  <UIcon name="i-lucide-map-pin" class="size-5 text-gray-600 shrink-0" aria-hidden="true" />
+                  <span>Get Directions</span>
+                </a>
+              </div>
+
+              <!-- Quick Info Badges -->
+              <div class="pt-6 border-t border-gray-100 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-gray-600">
+                <div class="flex items-center gap-2">
+                  <UIcon name="i-lucide-map-pin" class="size-4 text-(--brand-ink) shrink-0" aria-hidden="true" />
+                  <span class="truncate">{{ business.complete_address.borough }}</span>
                 </div>
-                <div>
-                  <p class="text-xs text-gray-500 font-medium">Customer Satisfaction</p>
-                  <p class="text-sm font-bold text-gray-900">400+ 5-Star Reviews</p>
+                <div class="flex items-center gap-2">
+                  <UIcon name="i-lucide-sparkles" class="size-4 text-(--brand-ink) shrink-0" aria-hidden="true" />
+                  <span>Verified Guest Care</span>
+                </div>
+                <div class="flex items-center gap-2 col-span-2 sm:col-span-1" v-if="todayHoursSummary">
+                  <UIcon name="i-lucide-clock" class="size-4 text-(--brand-ink) shrink-0" aria-hidden="true" />
+                  <span>Today: {{ todayHoursSummary }}</span>
                 </div>
               </div>
             </div>
-          </div>
 
-        </div>
-      </div>
-    </section>
+            <!-- Hero Image Showcase -->
+            <div class="lg:col-span-5 relative flex justify-center">
+              <div class="relative w-full max-w-md bg-white p-3 rounded-2xl shadow-xl ring-1 ring-gray-200/80">
+                <div class="relative aspect-3/4 rounded-xl overflow-hidden bg-gray-100">
+                  <img
+                    v-if="!imageErrors['hero'] && business.thumbnail"
+                    :src="business.thumbnail"
+                    :alt="`${business.title} – ${business.category}`"
+                    width="408"
+                    height="544"
+                    fetchpriority="high"
+                    loading="eager"
+                    decoding="async"
+                    class="w-full h-full object-cover"
+                    @error="handleImgError('hero')"
+                  />
+                  <div v-else class="w-full h-full flex flex-col items-center justify-center p-6 bg-(--brand-soft) text-center text-(--brand-ink)">
+                    <UIcon name="i-lucide-sparkles" class="size-12 mb-3" />
+                    <span class="font-serif font-bold text-xl">{{ business.title }}</span>
+                    <span class="text-xs text-gray-600 mt-1">{{ business.category }}</span>
+                  </div>
+                </div>
 
-    <!-- Trust / Highlights Section -->
-    <section class="py-12 bg-gray-50 border-y border-gray-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div class="p-6 bg-white rounded-2xl shadow-xs border border-gray-100">
-            <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-rose-50 flex items-center justify-center text-rose-600">
-              <UIcon name="i-lucide-star" class="w-5 h-5 fill-current" />
+                <!-- Floating Overlay Badge -->
+                <div class="absolute -bottom-4 -left-4 bg-white p-4 rounded-xl shadow-md border border-gray-100 flex items-center gap-3">
+                  <div class="size-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-600">
+                    <UIcon name="i-lucide-star" class="size-6 fill-amber-400 text-amber-500" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <div class="font-bold text-gray-900 text-base leading-tight">{{ business.review_rating }} / 5.0</div>
+                    <div class="text-xs text-gray-500 font-medium">400+ 5-Star Reviews</div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="text-2xl font-bold text-gray-900">4.8 / 5.0</div>
-            <div class="text-sm text-gray-500 mt-1">Overall Rating</div>
-          </div>
-          <div class="p-6 bg-white rounded-2xl shadow-xs border border-gray-100">
-            <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-rose-50 flex items-center justify-center text-rose-600">
-              <UIcon name="i-lucide-message-square" class="w-5 h-5" />
-            </div>
-            <div class="text-2xl font-bold text-gray-900">457+</div>
-            <div class="text-sm text-gray-500 mt-1">Verified Reviews</div>
-          </div>
-          <div class="p-6 bg-white rounded-2xl shadow-xs border border-gray-100">
-            <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-rose-50 flex items-center justify-center text-rose-600">
-              <UIcon name="i-lucide-sparkles" class="w-5 h-5" />
-            </div>
-            <div class="text-2xl font-bold text-gray-900">Expert</div>
-            <div class="text-sm text-gray-500 mt-1">Professional Staff</div>
-          </div>
-          <div class="p-6 bg-white rounded-2xl shadow-xs border border-gray-100">
-            <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-rose-50 flex items-center justify-center text-rose-600">
-              <UIcon name="i-lucide-shield" class="w-5 h-5" />
-            </div>
-            <div class="text-2xl font-bold text-gray-900">Hygienic</div>
-            <div class="text-sm text-gray-500 mt-1">Clean & Relaxing Ambience</div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 lg:py-28">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          <div class="lg:col-span-6 space-y-6">
-            <span class="text-rose-600 font-semibold text-xs tracking-widest uppercase block">About Bitana's Salon</span>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
-              Your Sanctuary for Beauty, Care & Relaxation in Islamabad
+      <!-- Highlights Strip Section -->
+      <section class="bg-(--brand-soft) py-8 border-b border-rose-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-rose-200/60">
+            <div class="pt-4 md:pt-0">
+              <div class="text-2xl sm:text-3xl font-serif font-bold text-(--brand-ink)">{{ business.review_rating }} ★</div>
+              <div class="text-xs sm:text-sm text-gray-700 font-medium mt-1">457 Verified Reviews</div>
+            </div>
+            <div class="pt-4 md:pt-0">
+              <div class="text-2xl sm:text-3xl font-serif font-bold text-(--brand-ink)">Bahria Enclave</div>
+              <div class="text-xs sm:text-sm text-gray-700 font-medium mt-1">Sector C1, Islamabad</div>
+            </div>
+            <div class="pt-4 md:pt-0">
+              <div class="text-2xl sm:text-3xl font-serif font-bold text-(--brand-ink)">Beauty & Care</div>
+              <div class="text-xs sm:text-sm text-gray-700 font-medium mt-1">Manicures, Pedicures, Massage</div>
+            </div>
+            <div class="pt-4 md:pt-0">
+              <div class="text-2xl sm:text-3xl font-serif font-bold text-(--brand-ink)" v-if="todayHoursSummary">
+                {{ todayHoursSummary === 'Closed' ? 'Closed Today' : 'Open Today' }}
+              </div>
+              <div class="text-2xl sm:text-3xl font-serif font-bold text-(--brand-ink)" v-else>
+                Tue–Sun
+              </div>
+              <div class="text-xs sm:text-sm text-gray-700 font-medium mt-1" v-if="todayHoursSummary">
+                {{ todayHoursSummary }}
+              </div>
+              <div class="text-xs sm:text-sm text-gray-700 font-medium mt-1" v-else>
+                10:30 AM – 7:30 PM
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="py-16 md:py-24 bg-white border-b border-gray-100 scroll-mt-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6">
+              <div>
+                <span class="text-xs font-bold tracking-wider text-(--brand-ink) uppercase">About Our Salon</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-gray-900 mt-2">
+                  Dedicated to Comfort, Hygiene &amp; Personal Care
+                </h2>
+              </div>
+              <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+                Located in Shop No 2, Embassy Gardens Plaza in Sector C1 Bahria Enclave, {{ business.title }} offers a serene setting for beauty and wellness services. Guests frequently commend our respectful staff, relaxing music, and meticulous attention to detail during treatments.
+              </p>
+              <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+                Whether visiting with friends for a relaxing full-body massage, pampering manicures and pedicures, or targeted skin care, client comfort and hygiene remain our top priorities.
+              </p>
+
+              <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 flex items-start gap-3">
+                  <UIcon name="i-lucide-sparkles" class="size-5 text-(--brand-ink) shrink-0 mt-0.5" />
+                  <div>
+                    <h3 class="font-bold text-gray-900 text-sm">Professional Staff</h3>
+                    <p class="text-xs text-gray-600 mt-0.5">Experienced specialists carrying out treatments with care.</p>
+                  </div>
+                </div>
+                <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 flex items-start gap-3">
+                  <UIcon name="i-lucide-heart" class="size-5 text-(--brand-ink) shrink-0 mt-0.5" />
+                  <div>
+                    <h3 class="font-bold text-gray-900 text-sm">Respectful Environment</h3>
+                    <p class="text-xs text-gray-600 mt-0.5">Focused on guest comfort, personal space, and relaxation.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="bg-gray-50 p-6 sm:p-8 rounded-2xl border border-gray-100 space-y-6">
+                <h3 class="text-xl font-serif font-bold text-gray-900">Salon Details</h3>
+                <dl class="divide-y divide-gray-200 text-sm">
+                  <div class="py-3 flex justify-between">
+                    <dt class="text-gray-500 font-medium">Category</dt>
+                    <dd class="text-gray-900 font-semibold">{{ business.category }}</dd>
+                  </div>
+                  <div class="py-3 flex justify-between">
+                    <dt class="text-gray-500 font-medium">Location</dt>
+                    <dd class="text-gray-900 font-semibold text-right">Embassy Gardens Plaza, Bahria Enclave</dd>
+                  </div>
+                  <div class="py-3 flex justify-between">
+                    <dt class="text-gray-500 font-medium">City</dt>
+                    <dd class="text-gray-900 font-semibold">{{ business.complete_address.city }}</dd>
+                  </div>
+                  <div class="py-3 flex justify-between">
+                    <dt class="text-gray-500 font-medium">Google Rating</dt>
+                    <dd class="text-gray-900 font-semibold flex items-center gap-1">
+                      <UIcon name="i-lucide-star" class="size-4 text-amber-500 fill-amber-500" />
+                      <span>{{ business.review_rating }} / 5.0 ({{ business.review_count }} reviews)</span>
+                    </dd>
+                  </div>
+                  <div class="py-3 flex justify-between">
+                    <dt class="text-gray-500 font-medium">Direct Contact</dt>
+                    <dd class="text-gray-900 font-semibold">
+                      <a :href="formattedPhoneLink" class="text-(--brand-ink) hover:underline">{{ business.phone }}</a>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Offerings / Services Section -->
+      <section id="offerings" class="py-16 md:py-24 bg-gray-50 border-b border-gray-100 scroll-mt-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <span class="text-xs font-bold tracking-wider text-(--brand-ink) uppercase">Salon Services</span>
+            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-gray-900">
+              Services Highlighted by Guests
             </h2>
-            <p class="text-gray-600 leading-relaxed">
-              Located in Embassy Gardens Plaza, Bahria Enclave, Bitana's Salon is dedicated to offering an exceptional pampering experience. Whether you are looking for a soothing full-body massage, meticulous manicures and pedicures, or a refreshing facial, our trained and professional team ensures your visit is nothing short of wonderful.
+            <p class="text-gray-600 text-sm sm:text-base">
+              Client reviews highlight a variety of beauty and self-care treatments available at Bitana's Salon.
             </p>
-            <p class="text-gray-600 leading-relaxed">
-              We take pride in maintaining high standards of hygiene, respecting your personal space and privacy, and creating a calming atmosphere complete with soothing background music. Come experience the dedication and care that keeps our clients coming back.
-            </p>
+          </div>
 
-            <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="flex items-start gap-3">
-                <div class="w-6 h-6 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 shrink-0 mt-0.5">
-                  <UIcon name="i-lucide-check" class="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 class="font-semibold text-gray-900 text-sm">Professional Staff</h4>
-                  <p class="text-xs text-gray-500 mt-0.5">Skilled and courteous specialists</p>
-                </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div
+              v-for="item in offeringsList"
+              :key="item.title"
+              class="bg-white p-8 rounded-2xl border border-gray-100 shadow-xs hover:shadow-md transition-shadow flex items-start gap-5"
+            >
+              <div class="size-12 rounded-xl bg-(--brand-soft) text-(--brand-ink) flex items-center justify-center shrink-0">
+                <UIcon :name="item.icon" class="size-6" aria-hidden="true" />
               </div>
-              <div class="flex items-start gap-3">
-                <div class="w-6 h-6 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 shrink-0 mt-0.5">
-                  <UIcon name="i-lucide-check" class="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 class="font-semibold text-gray-900 text-sm">Strict Hygiene</h4>
-                  <p class="text-xs text-gray-500 mt-0.5">Impeccable cleanliness standards</p>
-                </div>
-              </div>
-              <div class="flex items-start gap-3">
-                <div class="w-6 h-6 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 shrink-0 mt-0.5">
-                  <UIcon name="i-lucide-check" class="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 class="font-semibold text-gray-900 text-sm">Relaxing Ambience</h4>
-                  <p class="text-xs text-gray-500 mt-0.5">Soothing music and peaceful vibe</p>
-                </div>
-              </div>
-              <div class="flex items-start gap-3">
-                <div class="w-6 h-6 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 shrink-0 mt-0.5">
-                  <UIcon name="i-lucide-check" class="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 class="font-semibold text-gray-900 text-sm">Privacy Respected</h4>
-                  <p class="text-xs text-gray-500 mt-0.5">Comfortable private space for you</p>
-                </div>
+              <div class="space-y-2">
+                <h3 class="text-xl font-serif font-bold text-gray-900">{{ item.title }}</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">{{ item.description }}</p>
               </div>
             </div>
           </div>
 
-          <div class="lg:col-span-6">
-            <div class="bg-rose-50/50 p-3 sm:p-4 rounded-3xl border border-rose-100">
-              <img 
-                :src="business.thumbnail" 
-                alt="Bitana's Salon Interior" 
-                class="rounded-2xl shadow-md w-full object-cover aspect-[4/3]"
-              />
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Services / Offerings Section -->
-    <section id="services" class="py-20 bg-gray-50 border-y border-gray-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span class="text-rose-600 font-semibold text-xs tracking-widest uppercase block">Our Offerings</span>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
-            Designed for Your Pampering & Care
-          </h2>
-          <p class="text-gray-600">
-            Explore our signature beauty treatments delivered with care, precision, and top-tier products.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div v-for="(service, index) in business.services" :key="index" class="bg-white p-8 rounded-2xl shadow-xs border border-gray-100 hover:shadow-md transition group">
-            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-6 group-hover:bg-rose-600 group-hover:text-white transition">
-              <UIcon :name="service.icon" class="w-6 h-6" />
-            </div>
-            <h3 class="text-xl font-bold text-gray-900 mb-2">{{ service.name }}</h3>
-            <p class="text-gray-600 text-sm leading-relaxed mb-6">{{ service.desc }}</p>
-            <a :href="`tel:${business.phone}`" class="inline-flex items-center gap-2 text-sm font-semibold text-rose-600 hover:text-rose-700">
-              Book Service <UIcon name="i-lucide-arrow-right" class="w-4 h-4" />
+          <div class="mt-12 text-center">
+            <a
+              :href="formattedPhoneLink"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-(--brand) hover:bg-(--brand-dark) transition-colors shadow-xs"
+            >
+              <UIcon name="i-lucide-phone" class="size-4" />
+              <span>Inquire About Services &amp; Appointments: {{ business.phone }}</span>
             </a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Why Choose Us -->
-    <section class="py-20 lg:py-28">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div class="lg:col-span-5 order-2 lg:order-1">
-            <div class="relative">
-              <div class="absolute -inset-4 bg-gradient-to-tr from-rose-100 to-amber-50 rounded-3xl -z-10 transform -rotate-1"></div>
-              <img 
-                :src="business.thumbnail" 
-                alt="Salon experience at Bitana's" 
-                class="rounded-2xl shadow-xl w-full object-cover aspect-[4/5] border border-gray-100"
-              />
-            </div>
-          </div>
-
-          <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
-            <span class="text-rose-600 font-semibold text-xs tracking-widest uppercase block">Why Clients Choose Us</span>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
-              An Exceptional Experience Every Single Time
+      <!-- Why Choose Us Section -->
+      <section id="why-us" class="py-16 md:py-24 bg-white border-b border-gray-100 scroll-mt-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <span class="text-xs font-bold tracking-wider text-(--brand-ink) uppercase">Why Clients Visit</span>
+            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-gray-900">
+              What Guests Value About Bitana's Salon
             </h2>
-            <p class="text-gray-600 leading-relaxed">
-              With over 450+ verified reviews and an impressive 4.8-star rating, Bitana's Salon has built a loyal clientele across Islamabad. Here is what makes us stand out:
-            </p>
+          </div>
 
-            <div class="space-y-4 pt-2">
-              <div class="flex gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100">
-                <div class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 font-bold">1</div>
-                <div>
-                  <h4 class="font-bold text-gray-900">Attentive & Professional Specialists</h4>
-                  <p class="text-sm text-gray-600 mt-1">Our staff listens carefully to your requirements to ensure you get exactly the look and pampering you desire.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div
+              v-for="point in whyChooseUsPoints"
+              :key="point.title"
+              class="bg-gray-50 p-8 rounded-2xl border border-gray-100 flex flex-col justify-between"
+            >
+              <div class="space-y-4">
+                <div class="size-10 rounded-full bg-(--brand-soft) text-(--brand-ink) flex items-center justify-center font-bold">
+                  ✓
                 </div>
+                <h3 class="text-lg font-serif font-bold text-gray-900">{{ point.title }}</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">{{ point.description }}</p>
               </div>
 
-              <div class="flex gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100">
-                <div class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 font-bold">2</div>
-                <div>
-                  <h4 class="font-bold text-gray-900">Peaceful & Respectful Atmosphere</h4>
-                  <p class="text-sm text-gray-600 mt-1">Enjoy complete privacy and personal space with gentle background music designed for ultimate relaxation.</p>
-                </div>
-              </div>
-
-              <div class="flex gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100">
-                <div class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 font-bold">3</div>
-                <div>
-                  <h4 class="font-bold text-gray-900">Prime & Accessible Location</h4>
-                  <p class="text-sm text-gray-600 mt-1">Conveniently located at Embassy Gardens Plaza, Sector C1 Bahria Enclave, Islamabad with easy access.</p>
-                </div>
-              </div>
+              <blockquote class="mt-6 pt-4 border-t border-gray-200/80 italic text-xs text-gray-700">
+                "{{ point.quote }}"
+              </blockquote>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Customer Reviews / Testimonials -->
-    <section id="reviews" class="py-20 bg-gray-50 border-y border-gray-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span class="text-rose-600 font-semibold text-xs tracking-widest uppercase block">Testimonials</span>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
-            Loved by Our Clients
-          </h2>
-          <div class="flex items-center justify-center gap-2">
-            <div class="flex text-amber-400">
-              <UIcon v-for="i in 5" :key="i" name="i-lucide-star" class="w-5 h-5 fill-current" />
-            </div>
-            <span class="font-bold text-gray-900 text-lg">4.8 / 5.0</span>
-            <span class="text-gray-500">({{ business.review_count }} reviews)</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div v-for="(review, index) in business.user_reviews" :key="index" class="bg-white p-6 rounded-2xl shadow-xs border border-gray-100 flex flex-col justify-between">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <div class="flex text-amber-400">
-                  <UIcon v-for="i in review.Rating" :key="i" name="i-lucide-star" class="w-4 h-4 fill-current" />
-                </div>
-                <span class="text-xs text-gray-400">{{ review.When }}</span>
-              </div>
-              <p class="text-gray-600 text-sm leading-relaxed italic">"{{ review.Description }}"</p>
-            </div>
-            <div class="flex items-center gap-3 pt-6 mt-6 border-t border-gray-100">
-              <img :src="review.ProfilePicture" :alt="review.Name" class="w-10 h-10 rounded-full object-cover border border-gray-200" />
-              <div>
-                <h4 class="font-bold text-gray-900 text-sm">{{ review.Name }}</h4>
-                <p class="text-xs text-rose-600 font-medium">Verified Google Review</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Opening Hours -->
-    <section id="hours" class="py-20">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          <span class="text-rose-600 font-semibold text-xs tracking-widest uppercase block">Schedule</span>
-          <h2 class="text-3xl font-bold tracking-tight text-gray-900">Opening Hours</h2>
-          <p class="text-gray-600 text-sm">We are open 6 days a week to serve you.</p>
-        </div>
-
-        <div class="bg-white rounded-2xl shadow-xs border border-gray-100 overflow-hidden">
-          <div class="divide-y divide-gray-100">
-            <div v-for="(hours, day) in business.open_hours" :key="day" class="flex items-center justify-between px-6 py-4 text-sm">
-              <span class="font-medium text-gray-900">{{ day }}</span>
-              <span :class="hours[0] === 'Closed' ? 'text-rose-600 font-semibold' : 'text-gray-600 font-medium'">
-                {{ hours[0] }}
-              </span>
-            </div>
-          </div>
-          <div class="bg-rose-50/50 p-4 text-center border-t border-gray-100">
-            <p class="text-xs text-gray-600">
-              Appointments recommended. Call <a :href="`tel:${business.phone}`" class="text-rose-600 font-bold underline">{{ business.phone }}</a> to schedule your visit.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Location & Contact / CTA Section -->
-    <section id="contact" class="py-20 bg-gray-50 border-t border-gray-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          <div class="lg:col-span-6 space-y-6">
-            <span class="text-rose-600 font-semibold text-xs tracking-widest uppercase block">Visit Us</span>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
-              Come Experience Luxury Today
+      <!-- Reviews Section -->
+      <section id="reviews" class="py-16 md:py-24 bg-gray-50 border-b border-gray-100 scroll-mt-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <span class="text-xs font-bold tracking-wider text-(--brand-ink) uppercase">Guest Feedback</span>
+            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-gray-900">
+              Selected Google Reviews
             </h2>
-            <p class="text-gray-600 leading-relaxed">
-              We are conveniently located in Bahria Enclave. Drop by or give us a call to book your appointment for a rejuvenating salon experience.
+            <p class="text-gray-600 text-sm sm:text-base">
+              Real feedback shared by clients visiting our salon in Islamabad.
             </p>
+          </div>
 
-            <div class="space-y-4 pt-2">
-              <div class="flex items-start gap-4 p-4 bg-white rounded-xl border border-gray-100 shadow-xs">
-                <div class="w-10 h-10 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-                  <UIcon name="i-lucide-map-pin" class="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 class="font-bold text-gray-900 text-sm">Address</h4>
-                  <p class="text-gray-600 text-sm mt-1 leading-relaxed">{{ business.address }}</p>
-                </div>
+          <!-- Overall Rating Header & Distribution -->
+          <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-xs mb-12 max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-12 gap-8 items-center">
+            <div class="sm:col-span-5 text-center sm:text-left space-y-2">
+              <div class="text-5xl font-serif font-bold text-gray-900">{{ business.review_rating }}</div>
+              <div class="flex items-center justify-center sm:justify-start gap-1 text-amber-400">
+                <UIcon name="i-lucide-star" class="size-5 fill-amber-400" />
+                <UIcon name="i-lucide-star" class="size-5 fill-amber-400" />
+                <UIcon name="i-lucide-star" class="size-5 fill-amber-400" />
+                <UIcon name="i-lucide-star" class="size-5 fill-amber-400" />
+                <UIcon name="i-lucide-star" class="size-5 fill-amber-400 text-amber-400/80" />
               </div>
-
-              <div class="flex items-start gap-4 p-4 bg-white rounded-xl border border-gray-100 shadow-xs">
-                <div class="w-10 h-10 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-                  <UIcon name="i-lucide-phone" class="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 class="font-bold text-gray-900 text-sm">Phone Number</h4>
-                  <a :href="`tel:${business.phone}`" class="text-rose-600 hover:text-rose-700 font-semibold text-sm mt-1 block">
-                    {{ business.phone }}
-                  </a>
-                </div>
-              </div>
+              <div class="text-sm font-medium text-gray-500">Based on {{ business.review_count }} Google reviews</div>
             </div>
 
-            <div class="pt-4 flex flex-col sm:flex-row gap-4">
-              <UButton 
-                :to="`tel:${business.phone}`" 
-                color="rose" 
-                size="lg" 
-                icon="i-lucide-phone"
-                class="px-6 py-3 font-medium rounded-full shadow-sm"
-              >
-                Call to Book
-              </UButton>
-              <UButton 
-                :to="business.map_link" 
-                target="_blank" 
-                color="neutral" 
-                variant="outline" 
-                size="lg" 
-                icon="i-lucide-map"
-                class="px-6 py-3 font-medium rounded-full border-gray-300 hover:bg-gray-50"
-              >
-                Open Google Maps
-              </UButton>
+            <div class="sm:col-span-7 space-y-2">
+              <div v-for="item in ratingDistribution" :key="item.star" class="flex items-center gap-3 text-xs">
+                <span class="w-8 text-gray-600 font-semibold">{{ item.star }} ★</span>
+                <div class="grow h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                  <div
+                    class="h-full bg-amber-400 rounded-full"
+                    :style="{ width: `${item.percentage}%` }"
+                  ></div>
+                </div>
+                <span class="w-10 text-right text-gray-500">{{ item.count }}</span>
+              </div>
             </div>
           </div>
 
-          <div class="lg:col-span-6">
-            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-gray-100 space-y-6">
-              <h3 class="text-2xl font-bold text-gray-900">Get in Touch</h3>
-              <p class="text-gray-600 text-sm">
-                Have questions about our services or want to check availability? Give us a call directly or visit our salon in Bahria Enclave, Islamabad.
-              </p>
-              
-              <div class="space-y-4 pt-2">
-                <div class="p-4 rounded-2xl bg-rose-50/50 border border-rose-100 flex items-center gap-4">
-                  <div class="w-12 h-12 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0">
-                    <UIcon name="i-lucide-headphones" class="w-6 h-6" />
+          <!-- Reviews Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div
+              v-for="(review, index) in business.user_reviews"
+              :key="review.Name + index"
+              class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs flex flex-col justify-between space-y-4"
+            >
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="size-10 rounded-full bg-gray-100 overflow-hidden shrink-0 flex items-center justify-center text-gray-600 font-bold text-sm">
+                      <img
+                        v-if="review.ProfilePicture && !imageErrors[`review-${index}`]"
+                        :src="review.ProfilePicture"
+                        :alt="review.Name"
+                        width="40"
+                        height="40"
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full h-full object-cover"
+                        @error="handleImgError(`review-${index}`)"
+                      />
+                      <span v-else>{{ getInitials(review.Name) }}</span>
+                    </div>
+                    <div>
+                      <h3 class="font-bold text-gray-900 text-sm">{{ review.Name }}</h3>
+                      <div class="text-xs text-gray-400">{{ formatDate(review.published_at) }}</div>
+                    </div>
                   </div>
-                  <div>
-                    <h4 class="font-bold text-gray-900">Ready to Book?</h4>
-                    <p class="text-xs text-gray-500 mt-0.5">Call us now for immediate assistance</p>
+
+                  <div class="flex items-center gap-0.5 text-amber-400">
+                    <UIcon
+                      v-for="s in 5"
+                      :key="s"
+                      name="i-lucide-star"
+                      class="size-4"
+                      :class="s <= review.Rating ? 'fill-amber-400 text-amber-400' : 'text-gray-200'"
+                    />
                   </div>
                 </div>
 
-                <UButton 
-                  :to="`tel:${business.phone}`" 
-                  color="rose" 
-                  block 
-                  size="xl" 
-                  icon="i-lucide-phone-call"
-                  class="rounded-full py-4 font-semibold shadow-md"
+                <p
+                  class="text-gray-700 text-sm leading-relaxed whitespace-pre-line"
+                  :class="{ 'line-clamp-4': !expandedReviews[index] && review.Description.length > 220 }"
                 >
-                  {{ business.phone }}
-                </UButton>
+                  {{ review.Description }}
+                </p>
+
+                <button
+                  v-if="review.Description.length > 220"
+                  type="button"
+                  class="text-xs font-semibold text-(--brand-ink) hover:underline focus:outline-hidden"
+                  @click="toggleReviewExpand(index)"
+                >
+                  {{ expandedReviews[index] ? 'Show less' : 'Read full review' }}
+                </button>
+              </div>
+
+              <div class="pt-3 border-t border-gray-100 text-xs text-gray-400 flex items-center justify-between">
+                <span>Verified Google Review</span>
+                <span class="capitalize">{{ review.Rating }} / 5 Stars</span>
               </div>
             </div>
           </div>
 
+          <div class="mt-12 text-center">
+            <a
+              :href="business.link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-gray-800 bg-white border border-gray-200 hover:bg-gray-50 transition-colors shadow-xs"
+            >
+              <span>Read All {{ business.review_count }} Reviews on Google Maps</span>
+              <UIcon name="i-lucide-external-link" class="size-4" />
+            </a>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- Hours Section -->
+      <section id="hours" class="py-16 md:py-24 bg-white border-b border-gray-100 scroll-mt-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-xl mx-auto mb-12 space-y-3">
+            <span class="text-xs font-bold tracking-wider text-(--brand-ink) uppercase">Business Hours</span>
+            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-gray-900">
+              Opening Schedule
+            </h2>
+            <p class="text-gray-600 text-sm">Timezone: Pakistan Standard Time (Asia/Karachi)</p>
+          </div>
+
+          <div class="bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8 shadow-xs">
+            <ul class="divide-y divide-gray-200">
+              <li
+                v-for="row in orderedHours"
+                :key="row.day"
+                class="py-3.5 px-4 rounded-lg flex items-center justify-between transition-colors text-sm sm:text-base"
+                :class="row.isToday ? 'bg-(--brand-soft) font-bold text-(--brand-ink)' : 'text-gray-700'"
+              >
+                <div class="flex items-center gap-3">
+                  <span class="w-28 sm:w-36 font-semibold">{{ row.day }}</span>
+                  <UBadge v-if="row.isToday" color="neutral" variant="subtle" size="xs">Today</UBadge>
+                </div>
+                <span :class="row.hours === 'Closed' ? 'text-rose-600 font-semibold' : 'font-medium'">
+                  {{ row.hours }}
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visit Us / Location Section -->
+      <section id="location" class="py-16 md:py-24 bg-gray-50 border-b border-gray-100 scroll-mt-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <span class="text-xs font-bold tracking-wider text-(--brand-ink) uppercase">Visit Bitana's Salon</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-gray-900 mt-2">
+                  Location &amp; Directions
+                </h2>
+              </div>
+
+              <div class="space-y-4 text-gray-600 text-sm sm:text-base">
+                <div class="flex items-start gap-3">
+                  <UIcon name="i-lucide-map-pin" class="size-5 text-(--brand-ink) shrink-0 mt-1" />
+                  <div>
+                    <strong class="text-gray-900 block font-semibold">Address</strong>
+                    <span>{{ fullAddressString }}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <UIcon name="i-lucide-phone" class="size-5 text-(--brand-ink) shrink-0 mt-1" />
+                  <div>
+                    <strong class="text-gray-900 block font-semibold">Phone</strong>
+                    <a :href="formattedPhoneLink" class="text-(--brand-ink) hover:underline">{{ business.phone }}</a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <UIcon name="i-lucide-clock" class="size-5 text-(--brand-ink) shrink-0 mt-1" />
+                  <div>
+                    <strong class="text-gray-900 block font-semibold">Weekly Schedule</strong>
+                    <span>Tuesday – Sunday: 10:30 AM – 7:30 PM (Monday Closed)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row gap-4">
+                <a
+                  :href="googleMapsDirectionsUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-(--brand) hover:bg-(--brand-dark) transition-colors shadow-xs"
+                >
+                  <UIcon name="i-lucide-map-pin" class="size-4" />
+                  <span>Get Directions</span>
+                </a>
+                <a
+                  :href="business.link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 transition-colors"
+                >
+                  <span>View on Google Maps</span>
+                  <UIcon name="i-lucide-external-link" class="size-4" />
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="bg-white p-3 rounded-2xl border border-gray-200 shadow-md">
+                <iframe
+                  :src="googleMapsEmbedUrl"
+                  width="100%"
+                  height="380"
+                  style="border:0;"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  :title="`Map showing ${business.title} in ${business.complete_address.city}`"
+                  class="rounded-xl w-full"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Banner -->
+      <section class="py-16 md:py-20 bg-white text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <h2 class="text-3xl sm:text-4xl font-serif font-bold text-gray-900">
+            Ready to Visit {{ business.title }}?
+          </h2>
+          <p class="text-gray-600 text-base max-w-xl mx-auto">
+            Call us directly to inquire about service availability, timings, or directions in Sector C1 Bahria Enclave, Islamabad.
+          </p>
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              :href="formattedPhoneLink"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-semibold text-white bg-(--brand) hover:bg-(--brand-dark) transition-colors text-lg shadow-sm"
+            >
+              <UIcon name="i-lucide-phone" class="size-5" />
+              <span>Call {{ business.phone }}</span>
+            </a>
+            <a
+              :href="googleMapsDirectionsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-semibold text-gray-800 bg-gray-100 hover:bg-gray-200 transition-colors text-lg"
+            >
+              <UIcon name="i-lucide-map-pin" class="size-5 text-gray-600" />
+              <span>Get Directions</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b border-gray-800">
-          
-          <div class="space-y-4">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-rose-600 flex items-center justify-center text-white font-semibold text-lg">
-                B
-              </div>
-              <span class="text-xl font-bold tracking-tight text-white">Bitana's Salon</span>
-            </div>
-            <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
-              Your premier beauty salon in Sector C1 Bahria Enclave, Islamabad. Dedicated to providing professional, hygienic, and relaxing beauty and wellness services.
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-gray-800">
+          <div class="md:col-span-5 space-y-3">
+            <h3 class="text-white font-serif font-bold text-xl">{{ business.title }}</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Beauty salon located in Embassy Gardens Plaza, Sector C1 Bahria Enclave, Islamabad.
             </p>
+            <div class="text-xs text-gray-400 flex items-center gap-1.5 pt-1">
+              <UIcon name="i-lucide-star" class="size-4 text-amber-400 fill-amber-400" />
+              <span>Rated {{ business.review_rating }} / 5.0 across {{ business.review_count }} Google reviews</span>
+            </div>
           </div>
 
-          <div class="space-y-4">
-            <h4 class="text-sm font-semibold tracking-wider uppercase text-gray-300">Quick Links</h4>
-            <ul class="space-y-2 text-sm text-gray-400">
-              <li><a href="#about" class="hover:text-white transition">About Us</a></li>
-              <li><a href="#services" class="hover:text-white transition">Services & Offerings</a></li>
-              <li><a href="#reviews" class="hover:text-white transition">Customer Reviews</a></li>
-              <li><a href="#hours" class="hover:text-white transition">Opening Hours</a></li>
-              <li><a href="#contact" class="hover:text-white transition">Contact & Location</a></li>
+          <div class="md:col-span-3 space-y-3 text-sm">
+            <h4 class="text-white font-semibold">Quick Navigation</h4>
+            <ul class="space-y-2">
+              <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+              <li><a href="#offerings" class="hover:text-white transition-colors">Services</a></li>
+              <li><a href="#why-us" class="hover:text-white transition-colors">Why Us</a></li>
+              <li><a href="#reviews" class="hover:text-white transition-colors">Reviews</a></li>
+              <li><a href="#hours" class="hover:text-white transition-colors">Hours</a></li>
+              <li><a href="#location" class="hover:text-white transition-colors">Location</a></li>
             </ul>
           </div>
 
-          <div class="space-y-4">
-            <h4 class="text-sm font-semibold tracking-wider uppercase text-gray-300">Contact Info</h4>
-            <p class="text-sm text-gray-400 leading-relaxed">{{ business.address }}</p>
-            <p class="text-sm text-gray-400">Phone: <a :href="`tel:${business.phone}`" class="text-rose-400 hover:underline">{{ business.phone }}</a></p>
+          <div class="md:col-span-4 space-y-3 text-sm">
+            <h4 class="text-white font-semibold">Contact Info</h4>
+            <p class="text-gray-400">{{ business.complete_address.street }}, {{ business.complete_address.borough }}, {{ business.complete_address.city }}</p>
+            <p>
+              Phone:
+              <a :href="formattedPhoneLink" class="text-white hover:underline">{{ business.phone }}</a>
+            </p>
+            <p>
+              <a :href="business.link" target="_blank" rel="noopener noreferrer" class="text-rose-400 hover:underline inline-flex items-center gap-1">
+                <span>View on Google Maps</span>
+                <UIcon name="i-lucide-external-link" class="size-3" />
+              </a>
+            </p>
           </div>
-
         </div>
 
-        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500">
-          <p>&copy; {{ new Date().getFullYear() }} Bitana's Salon. All rights reserved.</p>
-          <p class="mt-4 sm:mt-0">Sector C1 Bahria Enclave, Islamabad, Pakistan</p>
+        <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
+          <p>© {{ new Date().getFullYear() }} {{ business.title }}. All rights reserved.</p>
+          <p>Sector C1 Bahria Enclave, Islamabad, Pakistan</p>
         </div>
       </div>
     </footer>
-
   </div>
 </template>
